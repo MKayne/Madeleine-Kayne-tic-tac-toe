@@ -6,13 +6,13 @@
 # 3. Fix the test_check_win function to check our work
 
 from game import TicTacToeGame
-from player import Player
+from player import Player, AIRandomPlayer, PeakAheadAIPlayer
 
 def main():
   game = TicTacToeGame
   players = [
      Player("X"),
-     Player("O")
+     PeakAheadAIPlayer("O")
   ]
 
   print("TIC-TAC-TOE!")
@@ -24,9 +24,12 @@ def main():
         game.mark_board(player.mark, row, col)
         game.print_board()
         if game.check_win(player.mark):
-            print("---------------------")
+            #print("---------------------")
             print(f"Player {player.mark} Wins")
-            print("---------------------")
+           # print("---------------------")
+            print("Let's play again")
+            game.reset_board()
             break
+
 
 main()
