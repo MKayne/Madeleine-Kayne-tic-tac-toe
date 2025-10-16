@@ -6,12 +6,19 @@ class TicTacToeGame:
             ['_','_','_']
         ]
         self.reset_board()
-
+        self.num_of_marks = 0
+        self.welcome = """
+___________.__ __     ___________       __     ___________             
+\__    ___/|__|  | __ \__    ___/____  |  | __ \__    ___/___   ____   
+  |    |   |  |  |/ /   |    |  \__  \ |  |/ /   |    | /  _ \_/ __ \  
+  |    |   |  |    <    |    |   / __ \|    <    |    |(  <_> )  ___/  
+  |____|   |__|__|_ \   |____|  (____  /__|_ \   |____| \____/ \___  > 
+                   \/                \/     \/                     \/   """
     def get_available_spaces(self):
         available_spaces = []
         for row in range(3):
             for col in range(3): 
-                if range.board[row][col] == "_":
+                if self.board[row][col] == "_":
                     available_spaces.append((row, col))
         return available_spaces
 #why doesnt this work
@@ -20,6 +27,8 @@ class TicTacToeGame:
         self.board[row][col] = mark
 
     def reset_board(self):
+        self.board = [["_"] * 3 for _ in range(3)]
+
         for row in range(3):
             for col in range(3):
                 self.board[row][col] = "_"
@@ -64,4 +73,9 @@ class TicTacToeGame:
             if test_marks.count(mark) == 3:
                 return True
         return False
+    def check_tie(self):
+        if self.num_of_marks == 9:
+            return True
+        else:
+            return False
 
